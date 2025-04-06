@@ -30,48 +30,67 @@ type PhaseForm = {
   name: string;
   nOrder: number;
 };
-📘 UI構成（テキストラフ）
-✅ 入力モード
-css
-コピーする
-編集する
-[プロジェクト名（固定）]
+```
 
-フェーズ名　　　：[ 単体テスト ]
-表示順（nOrder）：[   3   ]
+## 📘 UI構成（テキストラフ）
 
-[ キャンセル ]　[ 追加 ]
-nOrder が既に存在 → 確認モードに遷移（step = 'confirm'）
+### ✅ 入力モード
 
-⚠️ 確認モード（nOrder 重複時）
-css
-コピーする
-編集する
-⚠️ 入力された表示順「3」は既に存在しています。
-このフェーズを追加すると、以降の表示順が自動で更新されます。
-よろしいですか？
+- **プロジェクト名**（固定表示）
+- **フェーズ名**：`[ 単体テスト ]`
+- **表示順（nOrder）**：`[ 3 ]`
 
-[ 戻る ]　[ はい、追加する ]
-🧱 コンポーネント構成
-swift
-コピーする
-編集する
-TaskPhaseFormDialog.vue
-├── BaseDialog（共通ダイアログ）
-├── BaseInput（フェーズ名入力）
-├── BaseNumberInput（表示順 nOrder 入力）
-├── ConfirmMessage（重複時の確認表示）
-└── ActionButtons（追加/キャンセル/確認用ボタン）
-🔄 状態管理（内部完結）
-Vue コンポーネント内部で完結（Pinia等の store 不使用）
+- アクションボタン：
+  - `キャンセル`
+  - `追加`
 
-変数	型	内容
-form	PhaseForm	入力フォームデータ
-step	'input' | 'confirm'	入力 or 確認モード切替
-orderConflict	boolean	nOrder 重複状態
-errorMessage	string	バリデーションエラーメッセージ
-existingOrders	number[]	既存フェーズの nOrder 一覧
-✅ バリデーション仕様
-項目名	条件
-name	必須、50文字以内
-nOrder	数値、1以上、既存と重複ありなら step = 'confirm' に遷移
+※ `nOrder` が既に存在する場合 → 確認モードに遷移（`step = 'confirm'`）
+
+---
+
+### ⚠️ 確認モード（nOrder 重複時）
+
+- メッセージ表示：
+
+  > ⚠️ 入力された表示順「3」は既に存在しています。  
+  > このフェーズを追加すると、以降の表示順が自動で更新されます。  
+  > よろしいですか？
+
+- アクションボタン：
+  - `戻る`
+  - `はい、追加する`
+
+---
+
+## 🧱 コンポーネント構成
+```
+TaskPhaseFormDialog.vue  
+ ├── BaseDialog // 共通ダイアログ  
+ ├── BaseInput // フェーズ名入力  
+ ├── BaseNumberInput // 表示順 nOrder 入力  
+ ├── ConfirmMessage // 重複時の確認表示  
+ └── ActionButtons // 追加 / キャンセル / 確認用ボタン
+```
+
+---
+
+## 🔄 状態管理（内部完結）
+
+> このダイアログはコンポーネント内部で状態管理を完結させる（Pinia などの store は使用しない）
+
+| 変数名           | 型                          | 内容                             |
+|------------------|-----------------------------|----------------------------------|
+| `form`           | `PhaseForm`                 | 入力フォームのデータ             |
+| `step`           | `'input' \| 'confirm'`     | 入力モード or 確認モード         |
+| `orderConflict`  | `boolean`                   | 表示順が既存と重複しているかどうか |
+| `errorMessage`   | `string`                    | バリデーションエラーメッセージ   |
+| `existingOrders` | `number[]`                  | 既存フェーズの `nOrder` 一覧     |
+
+---
+
+## ✅ バリデーション仕様
+
+| 項目名    | 条件                                   |
+|-----------|----------------------------------------|
+| `name`    | 必須、50文字以内                       |
+| `nOrder`  | 数値、1以上、既存と重複ありなら `step = 'confirm'` に遷移 |
