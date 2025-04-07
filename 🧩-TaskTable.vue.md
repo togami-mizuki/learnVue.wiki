@@ -33,9 +33,11 @@
 ---
 
 ### 🧱 コンポーネント構成
-
-TaskTable.vue └── <table> └── TaskInlineEditRow (× N行)
-
+```
+TaskTable.vue
+ └── <table>
+ └── TaskInlineEditRow (× N行)
+```
 ---
 
 ### 🖼 UI動作
