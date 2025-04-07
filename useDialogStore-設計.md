@@ -29,13 +29,16 @@ export const useDialogStore = defineStore('dialog', {
 ```
 
 ## ✅ DialogType 型
+```
 type DialogType =
   | 'TaskAdd'
   | 'TaskDelete'
   | 'PhaseAdd'
   | 'PhaseDelete';
+```
 
 ## 💬 利用例（コンポーネント側）
+```
 const dialogStore = useDialogStore();
 
 // 開く
@@ -46,6 +49,7 @@ dialogStore.close('TaskAdd');
 
 // 状態参照（v-model連携など）
 dialogStore.isTaskAddDialogOpen
+```
 
 ## ✅ 管理対象ダイアログ一覧
 ダイアログ種別 | 対象画面 | 操作内容
