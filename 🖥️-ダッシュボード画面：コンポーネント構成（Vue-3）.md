@@ -30,6 +30,35 @@ DashboardView.vue
 - `projectStore`（プロジェクトとフェーズ情報）
 - `authStore`（ログインユーザー情報）
 
+### 🆕 インライン編集とUI制御（TaskTable関連）
+
+- タスクのタイトルはテーブル上でインライン編集可能
+- 複数タスクの同時編集は **不可**。編集中のタスクがある場合、他タスクの「編集」「削除」ボタンと「新規追加」ボタンは **非活性**
+- 編集中は「更新」ボタンと「戻る」ボタンが表示される
+
+#### 🔄 管理する状態（例：taskStore or local）
+
+```ts
+editTargetTaskId: number | null
+```
+
+#### 🔐 ボタン制御ロジック（UI側）
+
+- `editTargetTaskId !== null` のとき：
+  - 「新規追加」ボタン：非活性
+  - 他タスクの「編集」「削除」ボタン：非活性
+- `editTargetTaskId === task.id` のとき：
+  - 該当行だけ「更新」「戻る」ボタンを表示
+- それ以外の行はボタン非活性表示
+
+#### 🧩 関連するコンポーネント
+
+- `TaskTable.vue`：
+  - `editTargetTaskId` を props として受け取り、該当行だけ編集可能とする
+  - `@startEdit(id)` / `@cancelEdit()` / `@confirmEdit(payload)` を Emit
+- `TaskInlineEditRow.vue`：
+  - 編集状態時のタイトル入力UIとアクションボタンを提供（内部のみ）
+
 ---
 
 ## ✅ TaskSummaryPanel.vue
@@ -94,11 +123,15 @@ interface TaskFilter {
 **Props**
 ```ts
 tasks: Task[]
+editTargetTaskId: number | null
 ```
 
 **Emits**
 ```ts
 taskClicked(taskId: number)
+startEdit(taskId: number)
+cancelEdit()
+confirmEdit(payload: { taskId: number; newTitle: string })
 ```
 
 ---
@@ -148,3 +181,4 @@ interface ProjectWithProgress {
   → 設定系画面（ユーザー管理 / プロジェクト設定）に遷移
 - 必要に応じて `slots` を導入可能
 - 表示タスクはログインユーザーに関係あるもののみ
+
