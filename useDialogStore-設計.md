@@ -26,6 +26,7 @@ export const useDialogStore = defineStore('dialog', {
     },
   },
 });
+```
 
 ## ✅ DialogType 型
 type DialogType =
