@@ -39,3 +39,21 @@ TaskDeleteDialog.vue
 ├── BaseMessage（確認メッセージ）
 └── ActionButtons（キャンセル / はい）
 ```
+
+### 🔄 状態管理
+内部完結（store 不使用）
+
+```
+v-model で開閉制御
+
+「はい」ボタン押下時に confirmDelete(taskId) emit
+```
+
+### 💬 使用例（親コンポーネント）
+```
+<TaskDeleteDialog
+  v-model="dialogStore.isTaskDeleteDialogOpen"
+  :taskId="selectedTaskId"
+  @confirmDelete="handleDeleteTask"
+/>
+```
