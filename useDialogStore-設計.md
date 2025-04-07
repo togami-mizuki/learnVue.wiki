@@ -16,6 +16,8 @@ export const useDialogStore = defineStore('dialog', {
     isTaskDeleteDialogOpen: false,
     isPhaseAddDialogOpen: false,
     isPhaseDeleteDialogOpen: false,
+    targetTaskId: null as number | null,
+    targetPhaseId: null as number | null,
   }),
   actions: {
     open(dialog: DialogType) {
@@ -58,3 +60,25 @@ isTaskAddDialogOpen | ガントチャート・自分のタスク | タスク追�
 isTaskDeleteDialogOpen | ガントチャート・自分のタスク | タスク削除
 isPhaseAddDialogOpen | ガントチャート | フェーズ追加
 isPhaseDeleteDialogOpen | ガントチャート | フェーズ削除
+
+## 🎯 利用例
+
+```
+// 例：タスク削除ダイアログを開くと同時に ID を指定
+dialogStore.targetTaskId = 101
+dialogStore.open('TaskDelete')
+
+// 例：フェーズ削除ダイアログを開くと同時に ID を指定
+dialogStore.targetPhaseId = 3
+dialogStore.open('PhaseDelete')
+```
+
+## ♻️ ユーティリティ（任意）
+ID を初期化する補助関数も追加できます：
+
+```
+resetTargets() {
+  this.targetTaskId = null
+  this.targetPhaseId = null
+}
+```
